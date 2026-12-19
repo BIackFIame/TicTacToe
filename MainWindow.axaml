@@ -4,31 +4,32 @@
         Title="Крестики-нолики"
         SizeToContent="WidthAndHeight"
         CanResize="False">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
-
-        <TextBlock x:Name="GameStatusTextBlock" HorizontalAlignment="Center" Margin="10" Grid.Row="0"/>
-
-        <Grid Grid.Row="1" RowDefinitions="*,*,*" ColumnDefinitions="*,*,*">
-            <Button x:Name="Button0" Grid.Row="0" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button1" Grid.Row="0" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button2" Grid.Row="0" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button3" Grid.Row="1" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button4" Grid.Row="1" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button5" Grid.Row="1" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button6" Grid.Row="2" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button7" Grid.Row="2" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
-            <Button x:Name="Button8" Grid.Row="2" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
+    <Window.Styles>
+        <Style Selector="Button.cell">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="Margin" Value="2"/>
+        </Style>
+    </Window.Styles>
+    <StackPanel Margin="16" Spacing="12">
+        <TextBlock x:Name="ModeLabel" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="GameStatusTextBlock" HorizontalAlignment="Center" FontSize="21" FontWeight="SemiBold"/>
+        <Grid RowDefinitions="*,*,*" ColumnDefinitions="*,*,*">
+            <Button Classes="cell" x:Name="Button0" Grid.Row="0" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button1" Grid.Row="0" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button2" Grid.Row="0" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button3" Grid.Row="1" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button4" Grid.Row="1" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button5" Grid.Row="1" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button6" Grid.Row="2" Grid.Column="0" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button7" Grid.Row="2" Grid.Column="1" Width="100" Height="100" Click="ButtonClick" />
+            <Button Classes="cell" x:Name="Button8" Grid.Row="2" Grid.Column="2" Width="100" Height="100" Click="ButtonClick" />
         </Grid>
 
-        <Border x:Name="winOverlay" Background="#7F000000" IsVisible="False" ZIndex="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <StackPanel>
-                <TextBlock x:Name="winTextBlock" Text="Победитель!" FontSize="24" Foreground="White" HorizontalAlignment="Center" Margin="10"/>
-                <Button Content="Начать заново"  Width="150" Margin="10"/>
-            </StackPanel>
-        </Border>
-    </Grid>
+        <Grid ColumnDefinitions="*,*">
+            <Button Margin="0,0,4,0" Content="Новая партия" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="Restart"/>
+            <Button Grid.Column="1" Content="Режим игры" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="ChangeMode"/>
+        </Grid>
+    </StackPanel>
 </Window>
